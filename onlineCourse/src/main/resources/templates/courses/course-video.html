@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="base::layout(~{::section})">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Course Video</title>
+</head>
+<body>
+<section class="banner">
+    <div class="container mt-5">
+        <div class="row">
+            <div class="col-12">
+                <h1 class="text-center mb-4" th:text="${course.courseName + ' - Video Tutorial'}"></h1>
+
+                <div class="card">
+                    <div class="card-body">
+                        <!-- Video Player -->
+                        <div style="position: relative; height: 600px; width: 100%;">
+                            <iframe id="youtubeIframe" width="100%" height="100%"
+                                    th:src="${videoUrl}"
+                                    frameborder="0" allowfullscreen scrolling="no"
+                                    onerror="showAlternateLink()"></iframe>
+                        </div>
+
+                        <!-- Course Information -->
+                        <div class="mt-4">
+                            <h3>Course Details</h3>
+                            <p><strong>Description:</strong> <span th:text="${course.courseDescription}"></span></p>
+                            <p><strong>Duration:</strong> <span th:text="${course.duration}"></span> days</p>
+                            <p><strong>Trainer:</strong> <span th:text="${course.trainer}"></span></p>
+                            <p><strong>Rating:</strong>
+                                <i th:style="'color: #6674CC!important;'" class="fa fa-star"></i>
+                                <i th:style="'color: #6674CC!important;'" th:if="${course.rating >= 2}" class="fa fa-star"></i>
+                                <i th:style="'color: #6674CC!important;'" th:if="${course.rating >= 3}" class="fa fa-star"></i>
+                                <i th:style="'color: #6674CC!important;'" th:if="${course.rating >= 4}" class="fa fa-star"></i>
+                                <i th:style="'color: #6674CC!important;'" th:if="${course.rating >= 5}" class="fa fa-star"></i>
+                                <i th:style="'color: #6674CC!important;'" th:if="${course.rating == 2.5 || course.rating == 3.5 || course.rating == 4.5}" class="fa fa-star-half-o"></i>
+                                <span th:text="' (' + course.rating + ')'"></span>
+                            </p>
+                        </div>
+
+                        <!-- Navigation -->
+                        <div class="text-center mt-4">
+                            <a th:href="@{/courses}" class="btn btn-secondary mr-2">
+                                <i class="fa fa-arrow-left"></i> Back to Courses
+                            </a>
+                            <a th:href="@{/my-courses}" class="btn btn-info">
+                                <i class="fa fa-list"></i> My Courses
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+</body>
+</html>

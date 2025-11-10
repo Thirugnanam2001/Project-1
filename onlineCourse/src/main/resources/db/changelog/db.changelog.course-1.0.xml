@@ -1,0 +1,176 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext
+                   http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+                   http://www.liquibase.org/xml/ns/dbchangelog
+                   http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.5.xsd">
+
+<!--     Add to db.changelog.course-1.0.xml-->
+<!--    <changeSet author="online course - video" id="add-video-url-column">-->
+<!--        <addColumn tableName="course">-->
+<!--            <column name="video_url" type="VARCHAR(500)"/>-->
+<!--        </addColumn>-->
+<!--    </changeSet>-->
+
+<!-- First: Create the Course table -->
+<changeSet author="online course - course" id="create-course-table">
+    <createTable tableName="course">
+        <column name="id" type="VARCHAR(255)">
+            <constraints primaryKey="true" nullable="false"/>
+        </column>
+        <column name="course_name" type="VARCHAR(255)"/>
+        <column name="course_description" type="TEXT"/>
+        <column name="duration" type="INTEGER"/>
+        <column name="price" type="DECIMAL(10,2)"/>
+        <column name="rating" type="DECIMAL(3,1)"/>
+        <column name="trainer" type="VARCHAR(255)"/>
+    </createTable>
+</changeSet>
+
+<!-- Then: Insert data -->
+<changeSet author="online course - course" id="insert-course-data">
+    <insert tableName="course">
+        <column name="id" value="1"/>
+        <column name="course_name" value="Java"/>
+        <column name="course_description" value="Java is programming language used in software development."/>
+        <column name="duration" value="25"/>
+        <column name="price" value="500"/>
+        <column name="rating" value="4.5"/>
+        <column name="trainer" value="LuckyMan"/>
+    </insert>
+
+    <insert tableName="course">
+        <column name="id" value="2"/>
+        <column name="course_name" value="Springboot"/>
+        <column name="course_description" value="Springboot is framework for developing java based web applications."/>
+        <column name="duration" value="20"/>
+        <column name="price" value="0"/>
+        <column name="rating" value="5"/>
+        <column name="trainer" value="Ramaman"/>
+    </insert>
+
+    <insert tableName="course">
+        <column name="id" value="3"/>
+        <column name="course_name" value="Hibernate"/>
+        <column name="course_description" value="Hibernate is a Java framework that simplifies the interact with the database."/>
+        <column name="duration" value="15"/>
+        <column name="price" value="500"/>
+        <column name="rating" value="4"/>
+        <column name="trainer" value="Raven"/>
+    </insert>
+
+    <insert tableName="course">
+        <column name="id" value="4"/>
+        <column name="course_name" value="Spring Data JPA"/>
+        <column name="course_description" value="JPA is used to examine, control and persist data between Java objects and RDB."/>
+        <column name="duration" value="10"/>
+        <column name="price" value="600"/>
+        <column name="rating" value="4.5"/>
+        <column name="trainer" value="Jhon"/>
+    </insert>
+
+    <insert tableName="course">
+        <column name="id" value="5"/>
+        <column name="course_name" value="Lombok"/>
+        <column name="course_description" value="Lombok is a java library that is used to minimize/remove boilerplate code."/>
+        <column name="duration" value="5"/>
+        <column name="price" value="0"/>
+        <column name="rating" value="3.5"/>
+        <column name="trainer" value="Kani"/>
+    </insert>
+
+    <insert tableName="course">
+        <column name="id" value="6"/>
+        <column name="course_name" value="Liquibase"/>
+        <column name="course_description" value="Liquibase is used in DB change management to maintain DB Changelogs."/>
+        <column name="duration" value="21"/>
+        <column name="price" value="200"/>
+        <column name="rating" value="4.5"/>
+        <column name="trainer" value="Khushhal"/>
+    </insert>
+
+    <insert tableName="course">
+        <column name="id" value="7"/>
+        <column name="course_name" value="Thymleaf"/>
+        <column name="course_description" value="Thymleaf is template engine capable of processing HTML, XML, JavaScript, CSS."/>
+        <column name="duration" value="10"/>
+        <column name="price" value="500"/>
+        <column name="rating" value="4"/>
+        <column name="trainer" value="Peter"/>
+    </insert>
+
+    <insert tableName="course">
+        <column name="id" value="8"/>
+        <column name="course_name" value="Maven"/>
+        <column name="course_description" value="Maven is a build and dependency management tool to manage projects."/>
+        <column name="duration" value="10"/>
+        <column name="price" value="900"/>
+        <column name="rating" value="5"/>
+        <column name="trainer" value="Rose"/>
+    </insert>
+
+    <insert tableName="course">
+        <column name="id" value="9"/>
+        <column name="course_name" value="MySQL"/>
+        <column name="course_description" value="Relational database management system based on the Structured Query Language."/>
+        <column name="duration" value="10"/>
+        <column name="price" value="999"/>
+        <column name="rating" value="5"/>
+        <column name="trainer" value="Daman"/>
+    </insert>
+
+    <insert tableName="course">
+        <column name="id" value="10"/>
+        <column name="course_name" value="HTML/CSS/Bootstrap/JQuery"/>
+        <column name="course_description" value="Open source front-end framework for the creation of websites and web apps."/>
+        <column name="duration" value="9"/>
+        <column name="price" value="500"/>
+        <column name="rating" value="4.5"/>
+        <column name="trainer" value="Malai"/>
+    </insert>
+
+    <insert tableName="course">
+        <column name="id" value="11"/>
+        <column name="course_name" value="JAVAX Validation API"/>
+        <column name="course_description" value="JAVAX Validation API is a standard mechanism to validate JavaBeans."/>
+        <column name="duration" value="7"/>
+        <column name="price" value="200"/>
+        <column name="rating" value="3.5"/>
+        <column name="trainer" value="Rajan"/>
+    </insert>
+
+    <insert tableName="course">
+        <column name="id" value="12"/>
+        <column name="course_name" value="JUnit Basics"/>
+        <column name="course_description" value="JUnit is unit testing open-source framework for java based applications."/>
+        <column name="duration" value="15"/>
+        <column name="price" value="800"/>
+        <column name="rating" value="5"/>
+        <column name="trainer" value="Anbu"/>
+    </insert>
+
+    <insert tableName="course">
+        <column name="id" value="13"/>
+        <column name="course_name" value="Github Basics"/>
+        <column name="course_description" value="GitHub is storing, tracking, and collaborating toll used in software development."/>
+        <column name="duration" value="2"/>
+        <column name="price" value="600"/>
+        <column name="rating" value="4.5"/>
+        <column name="trainer" value="Guna"/>
+    </insert>
+
+    <insert tableName="course">
+        <column name="id" value="14"/>
+        <column name="course_name" value="SLF4J"/>
+        <column name="course_description" value="SLF4J library is used for logging in Java Projects which makes logging easy."/>
+        <column name="duration" value="2"/>
+        <column name="price" value="999"/>
+        <column name="rating" value="4.5"/>
+        <column name="trainer" value="Thambi"/>
+    </insert>
+</changeSet>
+
+
+</databaseChangeLog>
